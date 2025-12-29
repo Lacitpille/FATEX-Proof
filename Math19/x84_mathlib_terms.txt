@@ -1,0 +1,118 @@
+Mathlib Terms Used in x84.lean
+================================
+
+-- Type Classes and Structures
+CommRing                    -- Commutative ring (R, +, ·) with 1, where multiplication is commutative
+AddCommGroup                -- Abelian group (G, +) with commutative addition
+Module                      -- R-module M: an abelian group with scalar multiplication by ring R
+Ring                        -- Ring (R, +, ·) with 1 (not necessarily commutative)
+Module.Projective           -- Projective module: direct summand of a free module
+Module.Free                 -- Free module: module with a basis (isomorphic to ⨁ R)
+
+-- Linear Maps and Equivalences
+LinearMap                   -- R-linear map f: M → N satisfying f(rx + sy) = rf(x) + sf(y)
+LinearMap.id                -- Identity linear map id_M: M → M, x ↦ x
+LinearMap.comp              -- Composition of linear maps: (g ∘ f)(x) = g(f(x))
+LinearMap.range             -- Image of f: im(f) = {f(x) | x ∈ M} ⊆ N
+LinearMap.ker               -- Kernel of f: ker(f) = {x ∈ M | f(x) = 0}
+LinearMap.mem_range         -- y ∈ im(f) ↔ ∃x, f(x) = y
+LinearMap.mem_range_self    -- f(x) ∈ im(f) for all x
+LinearMap.mem_ker           -- x ∈ ker(f) ↔ f(x) = 0
+LinearMap.comp_apply        -- (g ∘ f)(x) = g(f(x))
+LinearMap.id_apply          -- id(x) = x
+LinearMap.map_coe_ker       -- f(x) = 0 when x ∈ ker(f)
+LinearMap.ext_iff           -- f = g ↔ ∀x, f(x) = g(x) (extensionality)
+LinearMap.coe_mk            -- Coercion from LinearMap constructor to function
+LinearMap.coe_comp          -- Coercion of composition: ↑(g ∘ f) = ↑g ∘ ↑f
+LinearMap.coe_fst           -- Coercion of first projection π₁: M × N → M
+LinearMap.coe_snd           -- Coercion of second projection π₂: M × N → N
+LinearMap.coprod            -- Coproduct map [f,g]: M × N → P, (x,y) ↦ f(x) + g(y)
+LinearMap.coprod_apply      -- [f,g](x,y) = f(x) + g(y)
+LinearMap.fst               -- First projection π₁: M × N → M, (x,y) ↦ x
+LinearMap.snd               -- Second projection π₂: M × N → N, (x,y) ↦ y
+LinearMap.id_comp           -- id ∘ f = f
+LinearMap.zero_comp         -- 0 ∘ f = 0
+LinearMap.zero_apply        -- The zero map: 0(x) = 0
+LinearMap.id_coe            -- Coercion of identity: ↑id = id
+LinearEquiv                 -- Linear isomorphism f: M ≃ₗ N (bijective linear map)
+LinearEquiv.ofLeftInverse   -- Build M ≃ₗ im(f) when g ∘ f = id (f is a section)
+LinearEquiv.prodComm        -- M × N ≃ₗ N × M, (x,y) ↦ (y,x)
+LinearEquiv.prodCongr       -- (M₁ ≃ₗ M₂) → (N₁ ≃ₗ N₂) → (M₁ × N₁ ≃ₗ M₂ × N₂)
+LinearEquiv.refl            -- Reflexive isomorphism: M ≃ₗ M
+LinearEquiv.ofLinear        -- Build equivalence from f, g with f ∘ g = id and g ∘ f = id
+
+-- Direct Sum
+DirectSum                   -- Direct sum ⨁ᵢ Mᵢ of a family of modules
+DirectSum.toModule          -- Universal property: maps from ⨁ᵢ Mᵢ via maps from each Mᵢ
+DirectSum.lof               -- Canonical inclusion ιᵢ: Mᵢ → ⨁ⱼ Mⱼ into i-th component
+DirectSum.toModule_lof      -- toModule applied to ιᵢ(x) = fᵢ(x)
+DirectSum.linearMap_ext     -- Two maps from ⨁ᵢ Mᵢ are equal iff they agree on each ιᵢ
+
+-- Finsupp
+Finsupp                     -- Finitely supported functions M →₀ R (formal finite sums)
+Finsupp.linearCombination   -- Linear combination: (M →₀ R) → M, ∑ᵢ rᵢ · mᵢ
+
+-- DFinsupp
+DFinsupp.mapRange.linearEquiv -- Equivalence ⨁ᵢ Mᵢ ≃ₗ ⨁ᵢ Nᵢ from equivalences Mᵢ ≃ₗ Nᵢ
+
+-- Module Properties
+Module.projective_def       -- M projective ↔ ∃ section s: M → F with F free and π ∘ s = id
+Module.Free.finsupp         -- (M →₀ R) is a free R-module
+Module.Free.of_equiv        -- If M ≃ₗ N and N is free, then M is free
+Module.Free.directSum       -- Direct sum of free modules is free
+
+-- Algebraic Operations
+map_add                     -- f(x + y) = f(x) + f(y) (additivity)
+map_sub                     -- f(x - y) = f(x) - f(y)
+map_zero                    -- f(0) = 0
+sub_self                    -- x - x = 0
+add_sub_cancel_left         -- x + y - x = y
+add_sub_cancel              -- x + y - y = x
+add_add_add_comm            -- (a + b) + (c + d) = (a + c) + (b + d)
+add_zero                    -- x + 0 = x
+zero_add                    -- 0 + x = x
+smul_zero                   -- r · 0 = 0
+smul_add                    -- r · (x + y) = r · x + r · y
+add_tsub_cancel_right       -- (n + m) - m = n (truncated subtraction in ℕ)
+tsub_self                   -- n - n = 0 (truncated subtraction)
+
+-- Product Types
+Prod                        -- Cartesian product type M × N
+Prod.mk                     -- Pair constructor: (a, b)
+Prod.mk.injEq               -- (a, b) = (c, d) ↔ a = c ∧ b = d
+Prod.mk_add_mk              -- (a, b) + (c, d) = (a + c, b + d)
+Prod.smul_mk                -- r · (a, b) = (r · a, r · b)
+Prod.mk_zero_zero           -- (0, 0) is the zero element
+Prod.mk_zero_add_mk_zero    -- (a, 0) + (b, 0) = (a + b, 0)
+Prod.zero_mk_add_zero_mk    -- (0, a) + (0, b) = (0, a + b)
+Prod.smul_mk_zero           -- r · (a, 0) = (r · a, 0)
+Prod.smul_zero_mk           -- r · (0, a) = (0, r · a)
+Prod.ext                    -- Extensionality: p = q ↔ p.1 = q.1 ∧ p.2 = q.2
+Prod.fst_add_snd            -- (x.1, 0) + (0, x.2) = x
+
+-- Ring Homomorphisms
+RingHom.id_apply            -- Ring identity: id(x) = x
+
+-- AddHom
+AddHom.coe_mk               -- Coercion from additive homomorphism constructor
+
+-- Function and DFunLike
+Function.comp_apply         -- (g ∘ f)(x) = g(f(x))
+DFunLike.coe_injective      -- Functions are equal iff their coercions are equal
+
+-- Natural Numbers
+Nat.cast_add_one_ne_zero    -- (n + 1 : ℕ) ≠ 0
+Nat.succ_pred_eq_of_ne_zero -- n ≠ 0 → succ(pred(n)) = n, i.e., (n - 1) + 1 = n
+
+-- Logic and Tactics
+id                          -- Identity function: id(x) = x
+id_eq                       -- id(x) = x
+congrArg                    -- f(a) = f(b) from a = b (function congruence)
+Eq.symm                     -- a = b → b = a (symmetry of equality)
+one_ne_zero                 -- 1 ≠ 0
+infer_instance              -- Tactic to find typeclass instance automatically
+inferInstance               -- Term-mode typeclass instance inference
+
+-- Simp-related
+simp                        -- Simplification tactic using simp lemmas
+simp only                   -- Controlled simplification with specified lemmas only
